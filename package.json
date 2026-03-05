@@ -1,0 +1,93 @@
+{
+  "name": "honua-migrate",
+  "version": "0.1.0",
+  "description": "Multi-platform migration tool for converting ArcGIS applications to Honua",
+  "type": "module",
+  "bin": {
+    "honua-migrate": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./sources/*": {
+      "types": "./dist/sources/*/index.d.ts",
+      "default": "./dist/sources/*/index.js"
+    },
+    "./targets/*": {
+      "types": "./dist/targets/*/index.d.ts",
+      "default": "./dist/targets/*/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format .",
+    "format:fix": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "demo:js-migration": "npm run build && node dist/cli.js scan --source esri-js",
+    "demo:dotnet-migration": "npm run build && node dist/cli.js scan --source esri-dotnet",
+    "demo:convert": "npm run build && node dist/cli.js convert --source esri-dotnet --target honua-dotnet",
+    "packages:build": "npm run build && node scripts/build-packages.mjs",
+    "packages:publish": "npm run packages:build && npm run packages:publish-all"
+  },
+  "keywords": [
+    "migration",
+    "arcgis",
+    "honua",
+    "geospatial",
+    "gis",
+    "code-transformation",
+    "ast",
+    "codemod"
+  ],
+  "author": "Honua Project",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikemcdougall/honua-migrate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mikemcdougall/honua-migrate/issues"
+  },
+  "homepage": "https://github.com/mikemcdougall/honua-migrate#readme",
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.0.0",
+    "@connectrpc/connect": "^2.0.0",
+    "@connectrpc/connect-web": "^2.0.0",
+    "commander": "^12.0.0",
+    "glob": "^10.3.10",
+    "typescript": "^5.9.2",
+    "inquirer": "^9.2.15",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@types/node": "^24.3.1",
+    "@types/inquirer": "^9.0.7",
+    "vitest": "^4.0.16",
+    "tsx": "^4.7.1"
+  },
+  "files": [
+    "dist/",
+    "templates/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
